@@ -48,8 +48,10 @@ type Snapshot = {
     enabled: boolean;
     connected: boolean;
     state: string;
+    transport: "mqtts" | "ws" | "wss" | "invalid";
     host: string;
     port: number;
+    path: string | null;
     topicRoot: string;
     sent: number;
     failed: number;
@@ -733,6 +735,10 @@ function App() {
                 </p>
                 {mqtt ? (
                   <>
+                    <p className="mqtt-transport">
+                      Transport: <b>{mqtt.transport.toUpperCase()}</b>
+                      {mqtt.path && <span> · Path: <code>{mqtt.path}</code></span>}
+                    </p>
                     <div className="mqtt-info">
                       <div>
                         <span>BROKER</span>
